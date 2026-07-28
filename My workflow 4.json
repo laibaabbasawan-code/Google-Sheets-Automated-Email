@@ -1,0 +1,96 @@
+{
+  "name": "My workflow 4",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/13M-_lyJx8mJuYClXrkjJbz_DuKKYnspoLVrtaxYZP7Q/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 599569370,
+          "mode": "list",
+          "cachedResultName": "Form responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13M-_lyJx8mJuYClXrkjJbz_DuKKYnspoLVrtaxYZP7Q/edit#gid=599569370"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        -32
+      ],
+      "id": "1c21e9f7-c9b2-4446-84ea-4bce87450c53",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "5whSsMrFOnaINVit",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "mail to myself",
+        "emailType": "text",
+        "message": "i am automating google sheet with gmail",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -64,
+        -32
+      ],
+      "id": "3dbf0e2d-32bd-4c4c-8c07-618ca8fa1e10",
+      "name": "Send a message",
+      "webhookId": "9bf61055-a4ae-4d87-b074-585e0381bef5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "vFxf9pXjxNE52qsE",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "c759f457-c332-4438-b816-5ebe949dd9b3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "456e738988e3b329601d94c36fc604d84b07f1ae5c351a97bdb3bbc12fbd9ae1"
+  },
+  "nodeGroups": [],
+  "id": "YTAUunW6u4G9h98p",
+  "tags": []
+}
